@@ -1,0 +1,21 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: profile-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/profiledb
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  threads:
+    virtual:
+      enabled: true
