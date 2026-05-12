@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: feedback-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/feedbackdb
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  threads:
+    virtual:
+      enabled: true
+
+  security:
+    user:
+      name: admin
+      password: secret123
+
+jwt:
+  secret: mySuperSecretKey12345678901234567890
+  expiration: 86400000

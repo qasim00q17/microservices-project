@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+            - id: profile-service-route
+              uri: http://localhost:8081
+              predicates:
+                - Path=/profiles/**
+              filters:
+                - name: RequestLogging
+
+            - id: profile-auth-route
+              uri: http://localhost:8081
+              predicates:
+                - Path=/auth/login
+                - Header=X-Service, profile
+              filters:
+                - name: RequestLogging
+
+            - id: feedback-service-route
+              uri: http://localhost:8082
+              predicates:
+                - Path=/feedback/**
+              filters:
+                - name: RequestLogging
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.example.api_gateway: DEBUG
