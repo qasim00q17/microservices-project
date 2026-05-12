@@ -10,7 +10,6 @@ spring:
       server:
         webflux:
           routes:
-
             - id: profile-service-route
               uri: http://localhost:8081
               predicates:
@@ -26,12 +25,24 @@ spring:
               filters:
                 - name: RequestLogging
 
+            - id: feedback-auth-route
+              uri: http://localhost:8082
+              predicates:
+                - Path=/auth/login
+                - Header=X-Service, feedback
+              filters:
+                - name: RequestLogging
+
             - id: feedback-service-route
               uri: http://localhost:8082
               predicates:
                 - Path=/feedback/**
               filters:
                 - name: RequestLogging
+
+jwt:
+  secret: mySuperSecretKey12345678901234567890
+  expiration: 86400000
 
 logging:
   level:

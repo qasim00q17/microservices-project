@@ -19,12 +19,3 @@ spring:
   threads:
     virtual:
       enabled: true
-
-  security:
-    user:
-      name: admin
-      password: secret123
-
-jwt:
-  secret: mySuperSecretKey12345678901234567890
-  expiration: 86400000
